@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-24T10:32:36.775Z",
+  "ranking": [
+    {
+      "name": "Tortoise",
+      "tokens": 24
+    },
+    {
+      "name": "Test11",
+      "tokens": 17
+    },
+    {
+      "name": "Chimmy",
+      "tokens": 12
+    },
+    {
+      "name": "Kobe",
+      "tokens": 10
+    },
+    {
+      "name": "Test2",
+      "tokens": 5
+    }
+  ]
+}
