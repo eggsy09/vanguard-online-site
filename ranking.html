@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151713"><meta name="description" content="Vanguard Online game information and player portal.">
+  <title>Ranking | Vanguard Online</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <script src="portal-config.js" defer></script><script src="portal-host.js" defer></script><script src="portal.js" defer></script>
+  <script src="downloads.js" defer></script>
+</head><body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Vanguard Online home"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vanguard <span>Online</span></span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="game.html">The game</a>
+<a href="screenshots.html">Screenshots</a>
+<a href="play.html">How to play</a>
+<a href="rewards.html">Rewards</a>
+<a href="ranking.html" aria-current="page">Ranking</a>
+<a href="account.html">Account</a></nav>
+  <div class="header-tools"><span class="online-pill" id="online-status" role="status"><i></i><span>Checking online count</span></span><button class="account-button" id="account-open" type="button">Sign in</button></div>
+</header>
+<main id="top"><div class="inner-heading"><div class="page-width">
+  <p class="eyebrow">PLAYER PORTAL</p><h1>Token ranking</h1><p class="page-description">Players ranked by Battleground tokens currently held across their characters.</p>
+</div></div>
+<section class="portal-section portal-page"><div class="page-width">
+  <div class="ranking-heading"><div><p class="eyebrow">LEADERBOARD</p><h2>Current holdings</h2></div></div>
+  <table class="ranking-table"><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Tokens held</th></tr></thead>
+  <tbody id="ranking-body"><tr><td colspan="3" class="table-empty">Loading ranking…</td></tr></tbody></table>
+  <p class="ranking-updated" id="ranking-updated" role="status"></p>
+</div></section></main>
+<dialog class="portal-dialog" id="portal-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><span class="panel-label">PLAYER PORTAL</span><button class="dialog-close" id="dialog-close" type="button" aria-label="Close dialog">×</button></div>
+  <h2 id="dialog-title">Sign in</h2><div id="dialog-content"></div>
+  <p class="dialog-message" id="dialog-message" role="status" aria-live="polite"></p>
+</dialog>
+<footer class="site-footer">
+  <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vanguard <span>Online</span></span></a>
+  <span class="footer-note">Game info and player portal</span>
+  <div class="footer-links"><a href="play.html">How to play</a><a href="https://tortois3.itch.io/vanguard-online" target="_blank" rel="noreferrer">itch.io ↗</a></div>
+</footer>
+</body></html>
