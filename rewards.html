@@ -6,6 +6,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
   <script src="portal-config.js" defer></script><script src="portal-host.js" defer></script><script src="portal.js" defer></script>
   <script src="downloads.js" defer></script>
+  <script src="withdrawal-estimate.js" defer></script>
 </head><body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Vanguard Online home"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vanguard <span>Online</span></span></a>
@@ -26,9 +27,24 @@
   <div class="portal-panel reward-panel"><p>Each Battleground token is worth $0.0001 USD. The minimum withdrawal is $10 USD.</p>
     <div class="rate-line"><span>100,000 tokens</span><strong>$10.00</strong></div>
     <p class="approval-note">The admin approves requests and releases payments manually.</p>
+    <div class="withdrawal-estimator">
+      <label for="estimate-tokens">Estimate a withdrawal</label>
+      <input id="estimate-tokens" type="number" min="100000" step="100" value="100000" inputmode="numeric" aria-describedby="estimate-help estimate-result">
+      <p id="estimate-help">Enter tokens in groups of 100 to get a whole-cent amount.</p>
+      <output id="estimate-result" for="estimate-tokens" aria-live="polite">Estimated value $10.00 USD</output>
+    </div>
     <p class="connection-note" data-portal-connection>Website withdrawals are currently unavailable while account access is being connected.</p>
     <div class="dialog-buttons"><button class="portal-action" id="withdraw-open" type="button">Request withdrawal →</button>
     <button class="portal-secondary" id="withdraw-history" type="button">Request history</button></div>
+  </div>
+  <div class="withdrawal-steps">
+    <h2>How manual review works</h2>
+    <ol>
+      <li><strong>Requested</strong><span>Your request waits for admin review.</span></li>
+      <li><strong>Approved or rejected</strong><span>The admin reviews the request and records the decision.</span></li>
+      <li><strong>Paid</strong><span>After approval, the admin releases the payment manually.</span></li>
+    </ol>
+    <p>The estimate does not submit a request or move tokens.</p>
   </div>
   <a class="portal-page-link" href="account.html">View your account →</a>
 </div></section></main>

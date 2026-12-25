@@ -297,3 +297,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .site-nav a { font-size: 12px; }
   .portal-page { padding-block: 45px 60px; }
 }
+.withdrawal-estimator { display: grid; gap: 8px; margin: 22px 0; max-width: 360px; }
+.withdrawal-estimator label { color: #d6ddcf; font-size: 14px; }
+.withdrawal-estimator input { width: 100%; padding: 11px; border: 1px solid #68745e; border-radius: 0; color: #eef1e8; background: #151a14; font: inherit; }
+.withdrawal-estimator p { margin: 0; font-size: 12px; }
+.withdrawal-estimator output { color: #e5edda; font: 20px/1.4 var(--serif); }
+.withdrawal-steps { max-width: 660px; border-top: 1px solid #50594a; margin-top: 32px; padding-top: 24px; }
+.withdrawal-steps h2 { font: 28px/1.2 var(--serif); font-weight: 400; }
+.withdrawal-steps ol { display: grid; gap: 14px; padding-left: 22px; color: #c3c8bb; }
+.withdrawal-steps li span { display: block; margin-top: 4px; }
+.withdrawal-steps li strong { color: #e5edda; }
+.withdrawal-steps > p { color: #c3c8bb; font-size: 13px; }
