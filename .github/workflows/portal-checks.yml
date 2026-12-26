@@ -9,6 +9,7 @@ on:
       - ".github/workflows/portal-checks.yml"
   push:
     branches:
+      - main
       - "feat/withdrawal-admin-page"
     paths:
       - "*.html"
