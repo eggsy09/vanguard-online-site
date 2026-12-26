@@ -169,5 +169,9 @@
   });
   refresh.addEventListener("click", loadQueue);
   window.addEventListener("vanguard-portal-host-ready", establishSession);
+  window.addEventListener("vanguard-portal-host-error", () => {
+    setAuthenticated(false);
+    setMessage(window.VanguardPortalHostError?.message || "The Vanguard account service is unavailable.");
+  });
   establishSession();
 })();
