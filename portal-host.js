@@ -24,6 +24,9 @@
   async function initialize() {
     try {
       const response = await fetch(apiConfigUrl, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("Website sign-in is not configured on the Vanguard server (HTTP " + response.status + ").");
+      }
       const config = await response.json();
       if (!response.ok || !config.apiKey || !config.projectId || !config.authDomain || !config.apiBase)
         throw new Error(config.error || "Website sign-in is not configured on the Vanguard server.");
