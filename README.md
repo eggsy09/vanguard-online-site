@@ -21,4 +21,4 @@ The website submits these authenticated account actions:
 
 The server is authoritative for account identity, character ownership, token balances, reservations, duplicate-request protection, refunds and administrator authorization. The `released` decision records a payment reference after an administrator has already sent the payment manually; this page does not initiate a payment.
 
-The server-side feature remains disabled unless `VO_WEBSITE_WITHDRAWALS_ENABLED=1` is explicitly set. Do not enable it until the team-account test checklist in `docs/website-token-withdrawals.md` passes. No Godot withdrawal UI is required.
+The server-side feature remains disabled for ordinary players by default. Restricted team testing uses `VO_WEBSITE_WITHDRAWALS_TEST_MODE=1` plus explicit player Firebase UIDs in `VO_WEBSITE_WITHDRAWAL_TEST_UIDS`; public access requires `VO_WEBSITE_WITHDRAWALS_ENABLED=1` only after the team-account checklist in the game repository passes. No Godot withdrawal UI is required.
