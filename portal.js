@@ -276,6 +276,10 @@
     openDialog("Withdraw tokens");
     if (mode === "demo") content.append(element("p", "Demo only. Requests here do not move real tokens or money.", "demo-notice"));
     content.append(element("p", "Minimum $10.00 USD. Enter tokens in multiples of 100 for amounts in whole cents. Requested tokens are reserved until the admin approves or rejects the request. Payment is released manually."));
+    if (mode === "live" && state.withdrawalsEnabled !== true) {
+      content.append(element("p", "Website withdrawals are not open for this account yet. Team-account testing is still in progress."));
+      return;
+    }
     const form = element("form");
     const selectLabel = element("label", "Character");
     const select = element("select");
