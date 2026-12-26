@@ -115,6 +115,7 @@
             await loadQueue();
             return;
           }
+          await host().signOut?.();
         }
       } catch (_) {}
     }
