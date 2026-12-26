@@ -88,6 +88,7 @@
     lock(true);
     try {
       await host().reviewWithdrawal({ id: request.id, decision, releaseReference });
+      lock(false);
       setMessage(decision === "released" ? "Payment marked as paid." : "Request " + decision + ".");
       await loadQueue();
     } catch (error) {
