@@ -1,0 +1,34 @@
+name: Website Portal Checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "*.js"
+      - ".github/workflows/portal-checks.yml"
+  push:
+    branches:
+      - "feat/withdrawal-admin-page"
+    paths:
+      - "*.html"
+      - "*.js"
+      - ".github/workflows/portal-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check website JavaScript syntax
+        run: |
+          node --check portal-host.js
+          node --check portal.js
+          node --check admin.js

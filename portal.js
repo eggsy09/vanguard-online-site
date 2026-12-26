@@ -174,29 +174,54 @@
   }
 
   function signInDialog() {
-    openDialog("Sign in");
-    content.append(element("p", "Use your Vanguard account to view your characters, token holdings, and withdrawal requests."));
-    const actions = element("div", undefined, "dialog-buttons");
-    if (host() && typeof host().signIn === "function" && typeof host().getPortal === "function") {
-      actions.append(button("Continue to sign in", async () => {
+    openDialog("Sign in to Vanguard");
+    content.append(element("p", "Use the same email and password you use for your existing Vanguard account. Website sign-in does not create a separate game account."));
+    if (!host() || typeof host().signIn !== "function") {
+      content.append(element("p", window.VanguardPortalHostError?.message || "Account sign-in is not configured on the game server."));
+      return;
+    }
+    const form = element("form");
+    const emailLabel = element("label", "Email address");
+    const email = element("input");
+    email.type = "email"; email.autocomplete = "username"; email.required = true;
+    emailLabel.append(email);
+    const passwordLabel = element("label", "Password");
+    const password = element("input");
+    password.type = "password"; password.autocomplete = "current-password"; password.required = true;
+    passwordLabel.append(password);
+    const submit = element("button", "Sign in with email", "portal-action");
+    submit.type = "submit";
+    form.append(emailLabel, passwordLabel, submit);
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      try {
+        await host().signIn(email.value, password.value);
+        state = await host().getPortal();
+        mode = "live";
+        render();
+        accountDialog();
+      } catch (error) { showError(error); }
+      finally { submit.disabled = false; }
+    });
+    content.append(form);
+    if (typeof host().signInGoogle === "function") {
+      content.append(button("Continue with Google", async () => {
         try {
-          await host().signIn();
+          await host().signInGoogle();
           state = await host().getPortal();
           mode = "live";
           render();
           accountDialog();
         } catch (error) { showError(error); }
-      }));
-    } else {
-      content.append(element("p", "Account sign-in is currently unavailable."));
+      }, true));
     }
-    if (config.allowDemo) actions.append(button("Explore demo account", () => {
+    if (config.allowDemo) content.append(button("Explore demo account", () => {
       mode = "demo";
       state = createDemo();
       render();
       accountDialog();
     }, true));
-    content.append(actions);
   }
 
   function accountDialog() {
@@ -251,6 +276,10 @@
     openDialog("Withdraw tokens");
     if (mode === "demo") content.append(element("p", "Demo only. Requests here do not move real tokens or money.", "demo-notice"));
     content.append(element("p", "Minimum $10.00 USD. Enter tokens in multiples of 100 for amounts in whole cents. Requested tokens are reserved until the admin approves or rejects the request. Payment is released manually."));
+    if (mode === "live" && state.withdrawalsEnabled !== true) {
+      content.append(element("p", "Website withdrawals are not open for this account yet. Team-account testing is still in progress."));
+      return;
+    }
     const form = element("form");
     const selectLabel = element("label", "Character");
     const select = element("select");
