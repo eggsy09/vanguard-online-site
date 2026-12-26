@@ -6,6 +6,12 @@
   const signIn = byId("admin-signin");
   const signOut = byId("admin-signout");
   const refresh = byId("admin-refresh");
+  const authDialog = byId("admin-auth-dialog");
+  const authForm = byId("admin-auth-form");
+  const authMessage = byId("admin-auth-message");
+  const authEmail = byId("admin-email");
+  const authPassword = byId("admin-password");
+  const googleSignIn = byId("admin-google");
   const host = () => window.VanguardPortalHost;
   let busy = false;
 
@@ -46,7 +52,7 @@
       requests.forEach(request => {
         const row = node("article", undefined, "account-character");
         const title = node("strong", (request.characterName || "Character") + " · " + money(request.usdCents));
-        const details = node("small", "Account: " + (request.accountName || request.accountId || "Unavailable") +
+        const details = node("small", "Account: " + (request.accountName || request.accountUid || request.accountId || "Unavailable") +
           " · Character: " + (request.characterId || "Unavailable") +
           " · Tokens: " + Number(request.tokens || 0).toLocaleString("en-US") +
           " · Status: " + (request.status || "unknown") +
@@ -97,32 +103,63 @@
     }
   }
   async function establishSession() {
-    if (!host()) { setMessage("Waiting for Vanguard account connection…"); return; }
-    if (typeof host().restoreSession === "function") {
-      try { await host().restoreSession(); } catch (_) {}
-    }
+    if (!host()) { setMessage(window.VanguardPortalHostError?.message || "Waiting for Vanguard account connection…"); return; }
     setAuthenticated(false);
-    setMessage("Sign in with an account authorized for withdrawal administration.");
-  }
-  signIn.addEventListener("click", async () => {
-    if (!host() || typeof host().signIn !== "function") {
-      setMessage("Vanguard account sign-in is not connected on this website.");
-      return;
+    if (typeof host().restoreSession === "function") {
+      try {
+        await host().restoreSession();
+        if (typeof host().getPortal === "function") {
+          const account = await host().getPortal();
+          if (account.adminAllowed === true) {
+            setAuthenticated(true);
+            await loadQueue();
+            return;
+          }
+        }
+      } catch (_) {}
     }
-    signIn.disabled = true;
+    setMessage("Sign in with a Vanguard account authorized for withdrawal administration.");
+  }
+  signIn.addEventListener("click", () => {
+    if (!host()) { setMessage(window.VanguardPortalHostError?.message || "Vanguard account sign-in is unavailable."); return; }
+    authMessage.textContent = "";
+    authDialog.showModal();
+  });
+  authForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const submit = authForm.querySelector('button[type="submit"]');
+    submit.disabled = true;
     try {
-      await host().signIn();
-      if (typeof host().getPortal !== "function") throw new Error("Account service is unavailable.");
+      await host().signIn(authEmail.value, authPassword.value);
       const account = await host().getPortal();
-      if (account.adminAllowed !== true || typeof host().getAdminQueue !== "function" || typeof host().reviewWithdrawal !== "function") {
-        await host().signOut?.();
+      if (account.adminAllowed !== true) {
+        await host().signOut();
         throw new Error("This Vanguard account is not authorized to administer withdrawals.");
       }
+      authDialog.close();
+      authPassword.value = "";
       setAuthenticated(true);
       await loadQueue();
-    } catch (error) { setMessage(error.message || "Sign-in failed."); }
-    finally { signIn.disabled = false; }
+    } catch (error) { authMessage.textContent = error.message || "Sign-in failed."; }
+    finally { submit.disabled = false; }
   });
+  googleSignIn.addEventListener("click", async () => {
+    googleSignIn.disabled = true;
+    try {
+      await host().signInGoogle();
+      const account = await host().getPortal();
+      if (account.adminAllowed !== true) {
+        await host().signOut();
+        throw new Error("This Google account is not authorized to administer withdrawals.");
+      }
+      authDialog.close();
+      setAuthenticated(true);
+      await loadQueue();
+    } catch (error) { authMessage.textContent = error.message || "Google sign-in failed."; }
+    finally { googleSignIn.disabled = false; }
+  });
+  byId("admin-auth-close").addEventListener("click", () => authDialog.close());
+
   signOut.addEventListener("click", async () => {
     try { await host()?.signOut?.(); } catch (_) {}
     setAuthenticated(false);
