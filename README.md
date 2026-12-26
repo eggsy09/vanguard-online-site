@@ -2,17 +2,23 @@
 
 Public game information and player portal.
 
+## Existing Vanguard account sign-in
+
+The website portal uses Firebase Authentication against the existing Vanguard Firebase project. It does not register a separate website account. The public Firebase web configuration is fetched from `https://godot.vanguard-online.space/api/portal-config`; the browser then sends the signed-in user's Firebase ID token to the game's authenticated `/api/account/action` endpoint. Character rosters, inventory balances, reservations and request history come from the game server, not browser storage.
+
+The web app requires the Firebase Email/Password provider and/or Google provider already used by the account. The website hostnames must be listed under Firebase Authentication authorized domains. Do not put service-account credentials or admin secrets in this repository.
 
 ## Withdrawal administration
 
-The restricted `admin.html` page is a website-only interface. It does not grant access by URL: the signed-in Vanguard account must be explicitly authorized by the game account service (`adminAllowed === true`). The host application must provide the existing session bridge through `attachVanguardPortal(application)` and implement:
+The restricted `admin.html` page is a website-only interface. The game account server authorizes administrators by Firebase UID configured in the protected server environment variable `VO_PORTAL_ADMIN_UIDS`. A browser-supplied role or URL does not grant access.
 
-- `signIn()`, `signOut()`, and optional `restoreSession()`
-- `accountAction({ action: "player-portal-state" })`, returning the signed-in account's characters and withdrawal history
-- `isPortalAdmin()`, evaluated by the trusted host, not by a browser-supplied role
-- `getAdminQueue()`, returning authorized withdrawal requests
-- `reviewWithdrawal({ id, decision, releaseReference })`, accepting `approved`, `rejected`, or `released`
+The website submits these authenticated account actions:
+- `player-portal-state`: own character roster, inventory and request history
+- `player-portal-withdraw`: reserve Battleground Tokens and create a pending request
+- `player-portal-cancel`: cancel a pending request and refund its reservation
+- `portal-admin-queue`: retrieve the restricted admin queue
+- `portal-admin-review`: approve, reject/refund, or mark a manually paid approved request as released
 
-The game/account service remains authoritative for identity, balances, token reservation and restoration, duplicate-request protection, admin authorization, and immutable decision/payment records. Never trust a token balance, admin flag, or payment status supplied by the browser. The website only displays the data and submits authenticated actions.
+The server is authoritative for account identity, character ownership, token balances, reservations, duplicate-request protection, refunds and administrator authorization. The `released` decision records a payment reference after an administrator has already sent the payment manually; this page does not initiate a payment.
 
-The `released` decision means the administrator has already sent the payment manually and is recording its reference; this page does not initiate a payment. Do not enable public withdrawals until the account-service bridge and authorization have been implemented and tested with team accounts.
+The server-side feature remains disabled unless `VO_WEBSITE_WITHDRAWALS_ENABLED=1` is explicitly set. Do not enable it until the team-account test checklist in `docs/website-token-withdrawals.md` passes. No Godot withdrawal UI is required.
