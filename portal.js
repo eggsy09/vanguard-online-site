@@ -432,6 +432,15 @@
   }
   window.addEventListener("vanguard-portal-host-ready", restoreLiveSession);
   window.addEventListener("vanguard-portal-host-ready", render);
+  window.addEventListener("vanguard-portal-host-error", () => {
+    const error = window.VanguardPortalHostError;
+    document.querySelectorAll("[data-portal-connection]").forEach(node => {
+      node.hidden = false;
+      node.textContent = error?.message || "Website account access is unavailable. Please try again later.";
+    });
+    const modeLabel = byId("portal-mode");
+    if (modeLabel) modeLabel.textContent = "Account service unavailable";
+  });
   render();
   restoreLiveSession();
   refreshHealth();
