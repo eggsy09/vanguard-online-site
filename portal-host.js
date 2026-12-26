@@ -47,7 +47,10 @@
           return auth.signInWithPopup(provider);
         },
         signOut: () => auth.signOut(),
-        restoreSession: async () => auth.currentUser,
+        restoreSession: async () => {
+          if (typeof auth.authStateReady === "function") await auth.authStateReady();
+          return auth.currentUser;
+        },
         accountAction,
         async getPortal() {
           return accountAction({ action: "player-portal-state" });
